@@ -1,159 +1,286 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pickeo — Les trouvailles qui se vendent vraiment</title>
-<meta name="description" content="Chambre & déco, setup bureau & gaming, chat & chien, fitness à la maison : les produits Amazon les plus vendus et les mieux notés, triés pour toi.">
+<title>Pickeo — un problème, la solution que les acheteurs notent le mieux</title>
+<meta name="description" content="Pour chaque problème du quotidien, le produit Amazon le mieux noté par des milliers d'acheteurs. Prix revérifiés plusieurs fois par jour.">
+<meta property="og:title" content="Pickeo — un problème, une solution">
+<meta property="og:description" content="Le produit le mieux noté pour chaque problème du quotidien. Prix revérifiés plusieurs fois par jour.">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23D4FF3A'/%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5' fill='none' stroke='%230E0E0E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--ink:#1d1b18;--muted:#6f6a62;--line:#ebe5db;--accent:#e8572a;--accent2:#ffd84d;--ok:#1f9d55;--r:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.45}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header{padding:28px 0 10px}
-.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
-.brand span{color:var(--accent)}
-h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.03em;margin:18px 0 10px;max-width:760px}
-.sub{color:var(--muted);max-width:640px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
-.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px}
-.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.finder{background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0 8px}
-.finder label{font-weight:800;font-size:18px;display:block;margin-bottom:10px}
-.finder .row{display:flex;gap:8px}
-.finder input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit}
-.finder button{border:0;background:var(--accent);color:#fff;font-weight:800;border-radius:12px;padding:0 18px;font-size:16px;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13.5px;cursor:pointer}
-.answer{margin-top:12px;font-size:15px;color:var(--muted)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;gap:10px;flex-wrap:wrap}
-.toolbar b{font-size:15px}
-select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-family:inherit;background:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding-bottom:40px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px}
-.card.hl{outline:3px solid var(--accent);outline-offset:2px}
-.img{aspect-ratio:1;background:#fff;display:flex;align-items:center;justify-content:center;padding:14px;position:relative}
-.img img{max-width:100%;max-height:100%;object-fit:contain}
-.badge{position:absolute;top:10px;left:10px;background:var(--accent2);font-weight:800;font-size:12px;padding:5px 9px;border-radius:8px}
-.badge.red{background:var(--accent);color:#fff}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.t{font-weight:600;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.why{font-size:13px;color:var(--muted)}
-.why li{margin-left:16px}
-.meta{font-size:13px;color:var(--muted)}
-.meta b{color:var(--ink)}
-.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
-.price .p{font-size:22px;font-weight:800}
-.price .o{color:var(--muted);text-decoration:line-through;font-size:14px}
-.btn{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px;font-size:15px}
-.btn:hover{background:var(--accent)}
-.empty{padding:30px;text-align:center;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px}
-footer a{color:var(--muted)}
+:root{--ink:#0E0E0E;--lime:#D4FF3A;--soft:#F2F2EE;--muted:#3A3A3A;--b:1.5px solid #0E0E0E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+img{display:block}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.sr{position:absolute;left:-9999px}
+:focus-visible{outline:3px solid #2B6BFF;outline-offset:2px}
+
+.top{background:var(--ink);color:#fff;font-size:12px;letter-spacing:.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:8px;padding-top:9px;padding-bottom:9px}
+
+header{border-bottom:var(--b);position:sticky;top:0;background:#fff;z-index:10}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:2px;text-decoration:none;flex:none}
+.logo b{font-weight:700;font-size:30px;letter-spacing:-1.4px}
+.logo i{font-size:34px;letter-spacing:-.5px}
+.logo svg{margin-left:4px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;background:none;font:500 15px 'Instrument Sans',sans-serif;padding:10px 14px;cursor:pointer;color:var(--ink);white-space:nowrap;min-height:44px}
+nav button.on{background:var(--ink);color:#fff}
+
+.hero{border-bottom:var(--b)}
+.hero .wrap{display:flex;flex-wrap:wrap;padding-left:0;padding-right:0}
+.hero-l{flex:999 1 600px;min-width:0;padding:72px 24px 56px;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-weight:700;font-size:clamp(40px,6.4vw,92px);line-height:.95;letter-spacing:-3px}
+h1 .serif{letter-spacing:-1.5px;background:linear-gradient(transparent 58%,var(--lime) 58%)}
+.lead{margin:0;font-size:20px;line-height:1.45;max-width:520px}
+.find{display:flex;flex-wrap:wrap;max-width:560px;border:var(--b)}
+.find input{flex:1 1 260px;min-width:0;height:60px;padding:0 18px;border:0;font:18px 'Instrument Sans',sans-serif;background:#fff;color:var(--ink)}
+.find button{flex:1 1 100%;height:60px;padding:0 26px;border:0;border-top:var(--b);background:var(--lime);color:var(--ink);font:700 17px 'Instrument Sans',sans-serif;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:var(--b);background:#fff;font:500 14px 'Instrument Sans',sans-serif;padding:8px 12px;cursor:pointer;min-height:40px;color:var(--ink)}
+.chips button:hover{background:var(--lime)}
+.hero-r{flex:1 1 380px;min-width:0;border-top:var(--b);display:flex;flex-direction:column;background:var(--soft)}
+.hero-r .lab{margin:0;padding:14px 20px;border-bottom:var(--b);font-size:12px;letter-spacing:.6px;background:#fff}
+.hero-r .q{padding:24px 24px 0;display:flex;flex-direction:column;gap:6px}
+.hero-r .q p{margin:0}
+.hero-r .big{font-size:32px;line-height:1.1}
+.hero-r .ph{flex:1;min-height:240px;display:flex;align-items:center;justify-content:center;padding:16px}
+.hero-r .ph img{max-height:260px;max-width:80%;object-fit:contain;mix-blend-mode:multiply}
+.hero-r .bot{display:flex;border-top:var(--b);background:#fff}
+.hero-r .bot p{margin:0;flex:1;padding:14px 20px;font-size:14px;align-self:center}
+.hero-r .bot a{padding:14px 20px;border-left:var(--b);font-weight:700;font-size:15px;text-decoration:none;background:var(--ink);color:#fff;display:flex;align-items:center}
+
+.sec{scroll-margin-top:70px;padding-top:64px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+h2{margin:0;font-weight:700;font-size:44px;line-height:1;letter-spacing:-1.6px}
+.count{margin:0;font-size:13px}
+.answer{margin:0;font-size:17px}
+.answer:empty{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));border-top:var(--b);border-left:var(--b)}
+.card{border-right:var(--b);border-bottom:var(--b);display:flex;flex-direction:column;scroll-margin-top:90px;background:#fff}
+.card.hl{box-shadow:inset 0 0 0 4px var(--lime)}
+.card .pb{padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.card .pb p{margin:0}
+.card .k{font-size:11px;letter-spacing:.8px}
+.card .say{font-size:30px;line-height:1.08}
+.card .say.t{font-family:'Instrument Sans',sans-serif;font-style:normal;font-weight:600;font-size:20px;line-height:1.25}
+.card .im{height:190px;background:var(--soft);border-top:var(--b);border-bottom:var(--b);display:flex;align-items:center;justify-content:center;position:relative}
+.card .im span{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;padding:5px 8px;background:var(--lime)}
+.card .im img{max-height:150px;max-width:70%;object-fit:contain;mix-blend-mode:multiply}
+.card .bd{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .bd p{margin:0}
+.card .nom{font-size:17px;font-weight:600;line-height:1.3}
+.card .sol{font-size:15px;line-height:1.5;color:var(--muted)}
+.card .note{font-size:14px}
+.buy{margin-top:auto;display:flex;align-items:stretch;border:var(--b)}
+.buy .pr{flex:1;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.buy .pr b{font-family:'JetBrains Mono',monospace;font-size:20px}
+.buy .pr span{white-space:nowrap}
+.buy .pr s{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
+.buy .pr small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.buy a{display:flex;align-items:center;padding:0 18px;border-left:var(--b);background:var(--lime);font-weight:700;font-size:15px;text-decoration:none;min-height:56px;white-space:nowrap}
+.buy.stale .pr{font-size:13px;color:var(--muted)}
+.buy.stale a{background:var(--ink);color:#fff}
+.seen{border:var(--b);display:flex;flex-wrap:wrap;background:#fff}
+.seen .ph{flex:0 0 160px;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:12px;border-right:var(--b)}
+.seen .ph img{max-width:100%;max-height:130px;object-fit:contain;mix-blend-mode:multiply}
+.seen .tx{flex:1 1 260px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.seen .tx p{margin:0}
+.seen .lab{font-size:11px;letter-spacing:.8px;background:var(--lime);align-self:flex-start;padding:4px 8px;font-weight:700}
+.empty{padding:40px 22px;border-right:var(--b);border-bottom:var(--b);grid-column:1/-1;font-size:17px}
+.more{align-self:center;border:var(--b);background:#fff;font:700 16px 'Instrument Sans',sans-serif;padding:14px 24px;cursor:pointer;min-height:52px}
+.more:hover{background:var(--lime)}
+
+.stats{background:var(--lime);border-top:var(--b);border-bottom:var(--b)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:0}
+.stats div div{padding:40px 24px;display:flex;flex-direction:column;gap:8px;border-bottom:var(--b)}
+.stats p{margin:0}
+.stats .n{font-weight:700;font-size:56px;letter-spacing:-2px;line-height:1}
+.stats .t{font-size:16px;line-height:1.45}
+footer .wrap{padding-top:32px;padding-bottom:48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:13px;line-height:1.6}
+footer p{margin:0;max-width:680px}
+footer .links{display:flex;gap:16px;flex-wrap:wrap}
+
+@media (min-width:600px){
+ .find button{flex:0 0 auto;border-top:0;border-left:var(--b)}
+ .card .im{height:210px}.card .im img{max-height:170px}
+}
+@media (min-width:980px){
+ .hero-r{border-top:0;border-left:var(--b)}
+ .stats div div{border-bottom:0;border-right:var(--b)}
+ .stats div div:last-child{border-right:0}
+}
+@media (max-width:599px){
+ .wrap{padding-left:20px;padding-right:20px}
+ .top span+span{display:none}
+ header .wrap{flex-wrap:wrap;gap:6px;padding-bottom:6px}
+ nav{margin-left:-14px;width:calc(100% + 28px)}
+ .hero-l{padding:36px 20px 32px;gap:22px}
+ h1{letter-spacing:-1.6px}
+ .lead{font-size:18px}
+ .hero-r .big{font-size:28px}
+ .sec{padding-top:44px;padding-bottom:52px}
+ h2{font-size:34px}
+ .card .say{font-size:27px}
+ .seen .ph{flex-basis:100%;border-right:0;border-bottom:var(--b)}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+ .chips::-webkit-scrollbar{display:none}
+ .chips button{flex:none;white-space:nowrap}
+ .buy .pr s{display:block;margin:0}
+ .buy a{padding:0 14px}
+ .hero-r .ph{min-height:200px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="top mono"><div class="wrap"><span id="topn">80 PRODUITS · PAS 8 000</span><span>PRIX REVÉRIFIÉS TOUTES LES 6 H</span></div></div>
+
 <header>
-  <div class="brand">pick<span>eo</span></div>
-  <h1>Les trouvailles qui se vendent vraiment.</h1>
-  <p class="sub">Pas de promos au hasard : uniquement des produits parmi les plus vendus ou les plus recherchés sur Amazon, notés 4/5 et plus par des centaines de clients. Prix relevés le <span id="date">—</span>.</p>
+ <div class="wrap">
+  <a class="logo" href="./" aria-label="Pickeo, accueil"><b>pick</b><i class="serif">eo</i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#D4FF3A"/><path d="M4.5 8.3l2.3 2.3 4.7-5" fill="none" stroke="#0E0E0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <nav id="tabs" aria-label="Catégories"></nav>
+ </div>
 </header>
 
-<nav class="tabs" id="tabs"></nav>
-
-<section class="finder">
-  <label for="q">Tu cherches quoi, exactement ?</label>
-  <div class="row"><input id="q" placeholder="ex. « lit pour ado », « arbre à chat grand », « clavier silencieux »" autocomplete="off"><button id="go">Trouver</button></div>
-  <div class="chips" id="chips"></div>
-  <div class="answer" id="answer"></div>
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-l">
+   <h1>Vous avez un problème.<br><span class="serif">Des milliers de gens</span> l'ont déjà réglé.</h1>
+   <p class="lead">On part de votre souci, pas d'un catalogue. Pour chacun, un seul produit : celui que les acheteurs Amazon notent le mieux.</p>
+   <form class="find" id="find" role="search">
+    <label for="q" class="sr">Décrivez votre problème</label>
+    <input id="q" type="search" placeholder="Mon chat met des poils partout…" autocomplete="off">
+    <button type="submit">Trouver la solution</button>
+   </form>
+   <div class="chips" id="chips"></div>
+  </div>
+  <aside class="hero-r" id="week" hidden></aside>
+ </div>
 </section>
 
-<div class="toolbar"><b id="count"></b>
-  <select id="sort" aria-label="Trier">
-    <option value="pop">Les plus vendus d'abord</option>
-    <option value="rate">Les mieux notés</option>
-    <option value="asc">Prix croissant</option>
-    <option value="desc">Prix décroissant</option>
-    <option value="disc">Plus grosse remise</option>
-  </select>
-</div>
-<main class="grid" id="grid"><div class="empty">Chargement…</div></main>
+<section class="wrap sec" id="problemes">
+ <div id="seen"></div>
+ <div class="sec-h">
+  <h2 id="h2">Problèmes réglés <span class="serif">en ce moment</span></h2>
+  <p class="count mono" id="count"></p>
+ </div>
+ <p class="answer" id="answer" aria-live="polite"></p>
+ <div class="grid" id="grid"><div class="empty">Chargement des produits…</div></div>
+ <button class="more" id="more" hidden>Voir plus de solutions</button>
+</section>
+
+<section class="stats">
+ <div class="wrap"><div style="display:contents">
+  <div><p class="n" id="statn">80</p><p class="t">produits seulement. Si un meilleur arrive, il prend la place de l'ancien.</p></div>
+  <div><p class="n">4★</p><p class="t">minimum, avec des avis d'acheteurs vérifiés par Amazon. Jamais un produit inconnu.</p></div>
+  <div><p class="n">6 h</p><p class="t">au plus entre deux vérifications de prix. L'heure est écrite sous chaque prix.</p></div>
+ </div></div>
+</section>
+</main>
 
 <footer>
-  En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises. Le prix affiché sur Amazon au moment de l'achat fait foi.
-  · <a href="zifa-privacy.html">Confidentialité</a>
+ <div class="wrap">
+  <p><strong>Publicité.</strong> Pickeo participe au Programme Partenaires d'Amazon. Quand vous achetez via nos liens, nous touchons une commission, sans surcoût pour vous. Les prix peuvent changer après notre vérification : seul le prix affiché sur Amazon au moment de l'achat compte.</p>
+  <div class="links mono"><a href="cgu.html">CGU</a><a href="zifa-privacy.html">Confidentialité</a><span>© PICKEO 2026</span></div>
+ </div>
 </footer>
-</div>
+
 <script>
-const CHIPS={chambre_deco:["tête de lit","lit ado","rangement","lampe de chevet","rideau occultant","couette"],
-setup_gaming:["clavier","souris gaming","bras écran","chaise gaming","casque","éclairage LED"],
-chat_chien:["arbre à chat","fontaine chat","panier chien","harnais","jouet","griffoir"],
-fitness_maison:["haltères","tapis de course","tapis de yoga","vélo","kettlebell","élastiques"]};
-const SYN={ado:["enfant","junior","adolescent"],lit:["lit","tête de lit","sommier","mezzanine"],chat:["chat","chaton","félin"],chien:["chien","chiot"],
-gaming:["gaming","gamer","jeu"],silencieux:["silencieux","silencieuse","silent"],led:["led","lumineux","lumière","rgb"],
-rangement:["rangement","boîte","panier","organisateur","étagère"],musculation:["musculation","haltère","poids","kettlebell"],
-course:["course","marche","tapis roulant"],ecran:["écran","moniteur"],chaise:["chaise","fauteuil","siège"]};
-let DATA=null, NICHE="all", Q="";
+const SYN={chat:["chat","chaton","félin","griffe"],chien:["chien","chiot"],poils:["poil","poils","brosse"],ado:["enfant","junior","adolescent"],
+lit:["lit","sommier","matelas","couette"],gaming:["gaming","gamer","jeu"],bruit:["silencieux","bruit"],lumiere:["led","lumineux","lumière","lampe","éclairage"],
+soleil:["occultant","rideau","store"],rangement:["rangement","boîte","panier","organisateur","étagère"],muscle:["musculation","haltère","poids","kettlebell","élastique"],
+dos:["ergonomique","lombaire","posture"],cuisine:["cuisine","cuisson","poêle","balance"],outil:["outil","perceuse","visseuse","embout","tournevis"],
+ecran:["écran","moniteur"],chaise:["chaise","fauteuil","siège"],froid:["chaud","thermique","plaid","chauffage"]};
+const SRC_TAG={pin:"fz2107pin-21",tt:"fz2107tt-21",fb:"fz2107fb-21"};
+const U=new URLSearchParams(location.search), SRC=(U.get("src")||"").toLowerCase();
+let DATA=null,NICHE="all",Q="",SHOW=12;
 const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-const eur=v=>v.toLocaleString("fr-FR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €";
-const SRC_TAG={pin:"fz2107pin-21",tt:"fz2107tt-21",fb:"fz2107fb-21"};const SRC=(new URLSearchParams(location.search).get("src")||"").toLowerCase();function link(p){const tag=SRC_TAG[SRC]||(DATA.niches[p.k]||{}).tag||"fz2107site-21";return `https://www.amazon.fr/dp/${p.a}?tag=${tag}`}
-function badge(p){if(p.s==="bestseller"&&p.rk&&p.rk<=10)return[`N°${p.rk} de sa catégorie`,""];if(p.s==="envolees")return["Ventes en hausse",""];
- if(p.d>=15)return[`-${p.d} %`,"red"];if(p.s==="recherche")return["Très recherché",""];if(p.n>=5000)return["Best-seller",""];return null}
-function score(p,q){if(!q)return 1;const hay=norm(p.t+" "+p.c+" "+(p.b||[]).join(" "));let s=0,hit=0;
- for(const w of norm(q).split(/\s+/).filter(w=>w.length>2)){const al=[w].concat(SYN[w]||[]).map(norm);if(al.some(a=>hay.includes(a))){hit++;s+=2}}
+const eur=v=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+const img=p=>p.i?`https://m.media-amazon.com/images/I/${p.i}._AC_SL500_.jpg`:"";
+const nf=n=>Number(n||0).toLocaleString("fr-FR");
+function link(p){const tag=SRC_TAG[SRC]||((DATA.niches||{})[p.k]||{}).tag||"fz2107site-21";return `https://www.amazon.fr/dp/${p.a}?tag=${tag}`}
+function when(v){if(!v)return"";const d=new Date(v),now=new Date();if(isNaN(d))return"";
+ const h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+ return d.toDateString()===now.toDateString()?`vérifié aujourd'hui à ${h}`:`vérifié le ${d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"})} à ${h}`}
+function label(p){return(((DATA.niches||{})[p.k]||{}).label||"").toUpperCase()}
+function buy(p){
+ if(p.p>0)return `<div class="buy"><div class="pr"><span><b>${eur(p.p)}</b>${p.o>p.p?`<s>${eur(p.o)}</s>`:""}</span><small>${esc(when(p.v))}</small></div>
+  <a href="${link(p)}" target="_blank" rel="nofollow sponsored noopener">Voir sur Amazon →</a></div>`;
+ return `<div class="buy stale"><div class="pr">Prix en mouvement</div><a href="${link(p)}" target="_blank" rel="nofollow sponsored noopener">Voir le prix →</a></div>`}
+function card(p){
+ const say=p.pb?`<p class="say serif">« ${esc(p.pb)} »</p>`:`<p class="say t">${esc(p.nom||p.t)}</p>`;
+ return `<article class="card" id="ref-${p.x}">
+ <div class="pb"><p class="k mono">${p.pb?"LE PROBLÈME":"LE PRODUIT"} · ${esc(label(p))}</p>${say}</div>
+ <div class="im"><span class="mono">LA SOLUTION</span><img loading="lazy" src="${img(p)}" alt="${esc(p.nom||p.t)}"></div>
+ <div class="bd"><p class="nom">${esc(p.nom||p.t)}</p>
+  ${p.sol?`<p class="sol">${esc(p.sol)}</p>`:((p.b&&p.b[0])?`<p class="sol">${esc(p.b[0])}</p>`:"")}
+  <p class="note"><strong>★ ${String(p.r).replace(".",",")}</strong> · ${nf(p.n)} avis sur Amazon</p>
+  ${buy(p)}</div></article>`}
+function score(p,q){const hay=norm([p.pb,p.sol,p.nom,p.t,p.c,(p.b||[]).join(" "),label(p)].join(" "));let s=0,hit=0;
+ for(const w of norm(q).split(/[\s,.'’]+/).filter(w=>w.length>2)){const al=[w].concat(SYN[w]||[]).map(norm);
+  if(al.some(a=>hay.includes(a.length>4?a.slice(0,a.length-1):a))){hit++;s+=2}}
  return hit?s+Math.log10(1+p.n)*.3+p.r*.2:0}
-function render(){
- let L=DATA.products.filter(p=>NICHE==="all"||p.k===NICHE);
- const QR=(Q||"").trim().replace(/^r[ée]f\.?\s*/i,"");
- if(/^\d{3,6}$/.test(QR)&&DATA.products.some(p=>String(p.x)===QR))L=DATA.products.filter(p=>String(p.x)===QR);
- else if(Q)L=L.map(p=>[score(p,Q),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
- const so=$("#sort").value;
- if(!Q){if(so==="rate")L.sort((a,b)=>b.r-a.r||b.n-a.n);else if(so==="asc")L.sort((a,b)=>a.p-b.p);else if(so==="desc")L.sort((a,b)=>b.p-a.p);else if(so==="disc")L.sort((a,b)=>b.d-a.d)}
- $("#count").textContent=`${L.length} produit${L.length>1?"s":""}`;
- $("#answer").textContent=Q?(L.length?`Voici ce qui correspond le mieux à « ${Q} », du plus pertinent au moins pertinent.`:`Rien de solide pour « ${Q} » pour l'instant. Essaie un mot plus simple.`):"";
- $("#grid").innerHTML=L.length?L.slice(0,120).map(p=>{const b=badge(p);return `<article class="card" id="ref-${p.x}">
- <div class="img">${b?`<span class="badge ${b[1]}">${b[0]}</span>`:""}<img loading="lazy" src="https://m.media-amazon.com/images/I/${p.i}._AC_SL500_.jpg" alt=""></div>
- <div class="body"><div class="t">${p.t}</div>
- ${(p.b&&p.b.length)?`<ul class="why">${p.b.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
- <div class="meta"><b>${String(p.r).replace(".",",")}/5</b> · ${p.n.toLocaleString("fr-FR")} avis</div>
- <div class="price"><span class="p">${eur(p.p)}</span>${p.o?`<span class="o">${eur(p.o)}</span>`:""}</div>
- <a class="btn" href="${link(p)}" target="_blank" rel="nofollow sponsored noopener">Voir le prix sur Amazon</a></div></article>`}).join(""):`<div class="empty">Aucun produit ici pour l'instant.</div>`;
-}
-function setNiche(n){NICHE=n;document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.n===n));
- const c=CHIPS[n]||[].concat(...Object.values(CHIPS).map(a=>a.slice(0,2)));$("#chips").innerHTML=c.map(x=>`<span class="chip">${x}</span>`).join("");
- document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{$("#q").value=ch.textContent;Q=ch.textContent;render()});render()}
-fetch("data/site_index.json?v="+Date.now()).then(r=>r.json()).then(d=>{DATA=d;DATA.niches=DATA.niches||{};$("#date").textContent=d.date||"";
- const T=[["all","Tout"]].concat(Object.entries(DATA.niches).map(([k,v])=>[k,v.label]));
- $("#tabs").innerHTML=T.map(([k,l])=>`<button class="tab" data-n="${k}">${l}</button>`).join("");
- document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{Q="";$("#q").value="";setNiche(t.dataset.n)});
- const u=new URLSearchParams(location.search);
- if(u.get("n")&&DATA.niches[u.get("n")])NICHE=u.get("n");
- const ref=u.get("ref"), top=u.get("top");
+function list(){let L=DATA.products.filter(p=>NICHE==="all"||p.k===NICHE);
+ if(Q)L=DATA.products.map(p=>[score(p,Q),p]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ return L}
+function render(){const L=list();
+ $("#count").textContent=`${L.length} / ${DATA.products.length}`;
+ $("#answer").textContent=Q?(L.length?`Voici ce qui règle le mieux « ${Q} », du plus pertinent au moins pertinent.`:`Rien de solide pour « ${Q} » pour l'instant. Essayez un mot plus simple.`):"";
+ $("#grid").innerHTML=L.length?L.slice(0,SHOW).map(card).join(""):`<div class="empty">Aucun produit ici pour l'instant.</div>`;
+ $("#more").hidden=L.length<=SHOW}
+function setNiche(n){NICHE=n;Q="";$("#q").value="";SHOW=12;
+ document.querySelectorAll("#tabs button").forEach(t=>t.classList.toggle("on",t.dataset.n===n));render()}
+function search(q){Q=(q||"").trim();SHOW=60;NICHE="all";document.querySelectorAll("#tabs button").forEach(t=>t.classList.toggle("on",t.dataset.n==="all"));render();
+ $("#problemes").scrollIntoView({behavior:"smooth"})}
+function week(){const c=DATA.products.filter(p=>p.pb&&p.p>0).sort((a,b)=>b.n-a.n)[0];if(!c)return;
+ const w=$("#week");w.hidden=false;
+ w.innerHTML=`<p class="lab mono">LE PROBLÈME QUE TOUT LE MONDE A</p>
+ <div class="q"><p class="big serif">« ${esc(c.pb)} »</p><p>→ ${esc(c.nom||c.t)}</p></div>
+ <div class="ph"><img src="${img(c)}" alt="${esc(c.nom||c.t)}"></div>
+ <div class="bot"><p><strong>★ ${String(c.r).replace(".",",")}</strong> · ${nf(c.n)} avis</p><a href="${link(c)}" target="_blank" rel="nofollow sponsored noopener">Voir · ${eur(c.p)}</a></div>`}
+function chips(){const s=DATA.products.filter(p=>p.pb).sort((a,b)=>b.n-a.n);const seen=new Set(),out=[];
+ for(const p of s){if(!seen.has(p.k)){seen.add(p.k);out.push(p)}if(out.length>=5)break}
+ $("#chips").innerHTML=out.map(p=>`<button type="button" data-x="${p.x}">${esc(p.pb.replace(/[.!]$/,""))}</button>`).join("");
+ document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>{const p=DATA.products.find(x=>String(x.x)===b.dataset.x);
+  NICHE="all";Q="";SHOW=Math.max(SHOW,DATA.products.length);render();const el=document.getElementById("ref-"+p.x);
+  if(el){el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})}})}
+function seenBlock(p){$("#seen").innerHTML=`<div class="seen"><div class="ph"><img src="${img(p)}" alt="${esc(p.nom||p.t)}"></div>
+ <div class="tx"><p class="lab mono">LE PRODUIT QUE VOUS AVEZ VU</p><p style="font-weight:600;font-size:19px;line-height:1.3">${esc(p.nom||p.t)}</p>
+ ${p.pb?`<p class="serif" style="font-size:22px">« ${esc(p.pb)} »</p>`:""}
+ <p style="font-size:14px"><strong>★ ${String(p.r).replace(".",",")}</strong> · ${nf(p.n)} avis</p>${buy(p)}</div></div>`}
+fetch("data/site_index.json?v="+Date.now()).then(r=>r.json()).then(d=>{DATA=d;DATA.niches=DATA.niches||{};
+ const n=DATA.products.length;$("#topn").textContent=`${n} PRODUITS · PAS 8 000`;$("#statn").textContent=n;
+ const T=[["all","Tout"]].concat(Object.entries(DATA.niches).filter(([k])=>DATA.products.some(p=>p.k===k)).map(([k,v])=>[k,v.label]));
+ $("#tabs").innerHTML=T.map(([k,l])=>`<button type="button" data-n="${k}">${esc(l)}</button>`).join("");
+ document.querySelectorAll("#tabs button").forEach(t=>t.onclick=()=>{setNiche(t.dataset.n);$("#problemes").scrollIntoView({behavior:"smooth"})});
+ week();chips();
+ const h=decodeURIComponent(location.hash.slice(1));
+ let start=U.get("n")&&DATA.niches[U.get("n")]?U.get("n"):(DATA.niches[h]?h:"all");
+ const ref=U.get("ref"),top=U.get("top");
  const FP=ref?DATA.products.find(p=>String(p.x)===ref):null;
- if(FP&&FP.k&&DATA.niches[FP.k])NICHE=FP.k;
- setNiche(NICHE);
- if(FP){const f=document.createElement("div");
-  f.style.cssText="display:flex;gap:14px;align-items:center;background:#fff;color:#111;border:3px solid #ffd600;border-radius:16px;padding:14px;margin:12px 0 18px;box-shadow:0 6px 24px rgba(0,0,0,.18)";
-  const im=document.createElement("img");im.src=FP.i?"https://m.media-amazon.com/images/I/"+FP.i+"._AC_SL500_.jpg":"";im.alt="";im.style.cssText="width:110px;height:110px;object-fit:contain;flex:none;border-radius:10px;background:#fff";
-  const bx=document.createElement("div");bx.style.cssText="flex:1;min-width:0";
-  const lb=document.createElement("div");lb.textContent="Le produit que tu as vu";lb.style.cssText="font-size:12px;font-weight:700;text-transform:uppercase;color:#b8860b";
-  const tt=document.createElement("div");tt.textContent=FP.t||"";tt.style.cssText="font-weight:700;margin:4px 0;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden";
-  const pr=document.createElement("div");pr.textContent=FP.p?String(FP.p).replace(".",",")+" €":"";pr.style.cssText="font-size:22px;font-weight:800;color:#0a8f4e";
-  const a=document.createElement("a");a.href=link(FP);a.target="_blank";a.rel="nofollow sponsored noopener";a.textContent="Voir ce produit sur Amazon →";
-  a.style.cssText="display:inline-block;margin-top:8px;background:#ffd600;color:#111;font-weight:800;padding:12px 16px;border-radius:10px;text-decoration:none";
-  bx.append(lb,tt,pr,a);f.append(im,bx);const g=document.getElementById("grid");g.parentNode.insertBefore(f,g);
-  setTimeout(()=>f.scrollIntoView({behavior:"smooth",block:"start"}),200);}
- if(ref||top){const ids=(top||ref).split(",");if(top){DATA.products.sort((a,b)=>ids.includes(String(b.x))-ids.includes(String(a.x)));render()}
-  setTimeout(()=>{ids.forEach((id,i)=>{const el=document.getElementById("ref-"+id);if(el){el.classList.add("hl");if(i===0)el.scrollIntoView({behavior:"smooth"})}})},300)}
-}).catch(()=>{$("#grid").innerHTML='<div class="empty">Catalogue indisponible pour le moment.</div>'});
-$("#go").onclick=()=>{Q=$("#q").value.trim();render()};
-$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){Q=e.target.value.trim();render()}});
-$("#sort").onchange=render;
+ if(FP)seenBlock(FP);
+ if(top){const ids=top.split(",");DATA.products.sort((a,b)=>ids.includes(String(b.x))-ids.includes(String(a.x)))}
+ setNiche(start);
+ if(FP||top)setTimeout(()=>{(FP?$("#seen"):$("#problemes")).scrollIntoView({behavior:"smooth"});
+  (top?top.split(","):[]).forEach(id=>{const el=document.getElementById("ref-"+id);if(el)el.classList.add("hl")})},250);
+}).catch(()=>{$("#grid").innerHTML='<div class="empty">Catalogue indisponible pour le moment. Revenez dans quelques minutes.</div>'});
+$("#find").addEventListener("submit",e=>{e.preventDefault();search($("#q").value)});
+$("#more").onclick=()=>{SHOW+=12;render()};
 </script>
 </body>
 </html>
